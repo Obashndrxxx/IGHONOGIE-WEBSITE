@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101311">
+  <meta name="description" content="A considered way to explore Bitcoin investing. Plan recurring buys, understand risk, and stay in control.">
+  <title>Northstar — Bitcoin, with a plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="index.html" aria-label="Northstar home">
+      <span class="brand-mark" aria-hidden="true">N</span> northstar
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main navigation">
+      <a href="#how-it-works">How it works</a>
+      <a href="#tools">Investor tools</a>
+      <a href="#security">Security</a>
+      <a href="about us.html">About us</a>
+      <a href="Login.html">Log in / Sign up</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="button button-quiet" href="Login.html">Log in</a>
+      <button class="button button-primary" data-scroll="tools">Build a plan <span aria-hidden="true">↗</span></button>
+      <button class="mobile-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span> A calmer way to invest</div>
+        <h1 id="hero-title">Bitcoin, with<br>a <span>plan.</span></h1>
+        <p class="hero-copy">Build a steady investing habit with thoughtful tools, clear risk signals, and a view of your next move. Your future self will thank you.</p>
+        <div class="hero-actions">
+          <button class="button button-primary" data-scroll="tools">Explore your plan <span aria-hidden="true">↗</span></button>
+          <button class="button button-quiet" data-scroll="how-it-works">See how it works</button>
+        </div>
+        <p class="microcopy">No hype. No pressure. Just a little more perspective.</p>
+      </div>
+
+      <aside class="price-card" id="market-card" aria-label="Bitcoin live market snapshot" aria-busy="true">
+        <div class="price-head">
+          <div class="asset-label"><span class="btc-icon" aria-hidden="true">₿</span><span>Bitcoin <span style="color:#858d82">/ BTC</span></span></div>
+          <span class="demo-pill market-badge" id="market-badge">CONNECTING</span>
+        </div>
+        <div class="price-value" id="btc-price" aria-live="polite">Loading price…</div>
+        <div class="price-change" id="price-change">
+          <span id="price-direction" aria-hidden="true">—</span>
+          <span id="price-percent">Loading 24h change…</span>
+          <span class="price-change-period">past 24 hours</span>
+        </div>
+        <div class="chart-area" aria-label="Bitcoin price movement over the past 24 hours">
+          <svg viewBox="0 0 480 90" preserveAspectRatio="none" role="img" aria-labelledby="chart-title">
+            <title id="chart-title">Loading Bitcoin market chart</title>
+            <defs><linearGradient id="chart-gradient" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d3f36b"/><stop offset="1" stop-color="#d3f36b" stop-opacity="0"/></linearGradient></defs>
+            <path class="chart-grid" d="M0 20H480M0 50H480M0 80H480"/>
+            <path class="chart-fill" id="chart-fill" fill="url(#chart-gradient)"/>
+            <path class="chart-line" id="chart-line"/>
+          </svg>
+        </div>
+        <div class="price-foot"><span>24H LOW&nbsp; <span id="price-low">--</span></span><span>24H HIGH&nbsp; <span id="price-high">--</span></span></div>
+        <div class="market-meta">
+          <span id="market-status" role="status" aria-live="polite">Connecting to live market data…</span>
+          <button class="market-refresh" id="market-refresh" type="button">Refresh</button>
+        </div>
+        <a class="market-source" href="https://www.kraken.com/" target="_blank" rel="noopener noreferrer">Market data by Kraken ↗</a>
+      </aside>
+    </section>
+
+    <div class="wrap trust-row" aria-label="Platform principles">
+      <div class="trust-item"><span class="trust-icon" aria-hidden="true">◈</span> Long-term thinking</div>
+      <div class="trust-item"><span class="trust-icon" aria-hidden="true">◎</span> Risk-aware by design</div>
+      <div class="trust-item"><span class="trust-icon" aria-hidden="true">⌁</span> Your keys, your choice</div>
+    </div>
+
+    <section class="wrap section" id="tools" aria-labelledby="tools-title">
+      <div class="section-head">
+        <div><div class="section-kicker">Your investing workspace</div><h2 id="tools-title">Small steps. Clearer thinking.</h2></div>
+        <p class="section-sub">Explore a few practical tools to help you invest intentionally, without pretending anyone can predict the market.</p>
+      </div>
+      <div class="dashboard-grid">
+        <article class="card planner-card">
+          <div class="card-title-row">
+            <div><h3 class="card-title">Recurring buy planner</h3><p class="card-caption">Make consistency part of the plan.</p></div>
+            <span class="auto-tag">DCA PLANNER</span>
+          </div>
+          <label class="field-label" for="buy-amount">Contribution amount</label>
+          <div class="amount-field"><span class="currency-symbol" aria-hidden="true">$</span><input id="buy-amount" class="amount-input" type="number" min="1" max="100000" value="50" inputmode="decimal" aria-describedby="estimate-note"></div>
+          <span class="field-label">How often?</span>
+          <div class="frequency-options" role="group" aria-label="Contribution frequency">
+            <button class="frequency" data-frequency="weekly" aria-pressed="true">Weekly</button>
+            <button class="frequency" data-frequency="biweekly" aria-pressed="false">Every 2 weeks</button>
+            <button class="frequency" data-frequency="monthly" aria-pressed="false">Monthly</button>
+          </div>
+          <div class="projection" aria-live="polite">
+            <div><div class="projection-label">Your planned contributions / year</div><div class="projection-caption" id="estimate-note">A simple contribution total, not a return forecast</div></div>
+            <div class="projection-value" id="annual-total">$2,600</div>
+          </div>
+          <p class="planner-note">Dollar-cost averaging does not guarantee a profit or protect against loss. This planner totals contributions only; it does not estimate Bitcoin's future price.</p>
+        </article>
+
+        <article class="card insight-card">
+          <div class="insight-head"><span class="spark-icon" aria-hidden="true">✳</span><span class="card-title">Northstar brief</span><span class="insight-badge">EXAMPLE INSIGHT</span></div>
+          <h3>Zoom out before you make a move.</h3>
+          <p>Bitcoin can move sharply in either direction. A written plan, a time horizon you understand, and an amount you can afford to lose may help keep short-term noise in perspective.</p>
+          <div class="insight-divider"></div>
+          <div class="insight-bottom">
+            <span class="insight-footnote">Educational prompt · Not personalized advice</span>
+            <button class="text-button" id="refresh-insight">Another perspective ↗</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="how-it-works" aria-labelledby="features-title" style="padding-top:0">
+      <div class="section-head">
+        <div><div class="section-kicker">The 2026 toolkit</div><h2 id="features-title">Built for a more considered future.</h2></div>
+        <p class="section-sub">Modern investing tools should make the trade-offs easier to see—not make investing feel like a game.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="card feature-card">
+          <span class="feature-icon" aria-hidden="true">◷</span>
+          <h3>Adaptive recurring plans</h3>
+          <p>Set an amount and cadence that fits your budget. Review or pause a plan whenever your circumstances change.</p>
+        </article>
+        <article class="card feature-card">
+          <span class="feature-icon" aria-hidden="true">⌁</span>
+          <h3>Explainable AI briefings</h3>
+          <p>Get plain-language context and questions to consider, with source-aware insights—not price predictions or buy signals.</p>
+        </article>
+        <article class="card feature-card">
+          <span class="feature-icon" aria-hidden="true">◉</span>
+          <h3>Risk &amp; tax-lot clarity</h3>
+          <p>See volatility, concentration, and holding-period context together. Understand what you own before deciding what to do.</p>
+        </article>
+      </div>
+      <div class="security-banner" id="security">
+        <div><h3>Self-custody minded. Security-first.</h3><p>This concept preview does not connect a wallet, access accounts, or move funds. Any future integration should be opt-in and independently reviewed.</p></div>
+        <div class="security-status"><span class="live-dot" aria-hidden="true"></span> NO WALLET CONNECTED</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <div class="footer-main">
+      <div class="footer-brand-block">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">N</span> northstar</a>
+        <p>Thoughtful tools for a more considered approach to Bitcoin.</p>
+      </div>
+      <div class="footer-column">
+        <h2 class="footer-heading">Explore</h2>
+        <a href="about us.html">About us</a>
+        <a href="#tools">Investor tools</a>
+        <a href="#security">Security</a>
+      </div>
+      <div class="footer-column">
+        <h2 class="footer-heading">Legal</h2>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="terms.html">Terms &amp; conditions</a>
+      </div>
+      <div class="footer-column">
+        <h2 class="footer-heading">Social</h2>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://x.com/" target="_blank" rel="noopener noreferrer">X</a>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Northstar. All rights reserved.</span><span>Invest with intention.</span></div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var amountInput = document.getElementById("buy-amount");
+      var totalOutput = document.getElementById("annual-total");
+      var frequencyButtons = Array.prototype.slice.call(document.querySelectorAll(".frequency"));
+      var selectedFrequency = "weekly";
+      var multipliers = { weekly: 52, biweekly: 26, monthly: 12 };
+      var toast = document.getElementById("toast");
+      var toastTimer;
+      var marketCard = document.getElementById("market-card");
+      var marketBadge = document.getElementById("market-badge");
+      var marketStatus = document.getElementById("market-status");
+      var marketRefresh = document.getElementById("market-refresh");
+      var priceOutput = document.getElementById("btc-price");
+      var changeOutput = document.getElementById("price-percent");
+      var changeDirection = document.getElementById("price-direction");
+      var lowOutput = document.getElementById("price-low");
+      var highOutput = document.getElementById("price-high");
+      var chartTitle = document.getElementById("chart-title");
+      var chartLine = document.getElementById("chart-line");
+      var chartFill = document.getElementById("chart-fill");
+      var priceFormatter = new Intl.NumberFormat("en-US", {
+        style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2
+      });
+      var marketQuoteLoading = false;
+      var marketChartLoading = false;
+
+      function setMarketError(message) {
+        priceOutput.textContent = "--";
+        changeOutput.textContent = "--";
+        changeDirection.textContent = "—";
+        lowOutput.textContent = "--";
+        highOutput.textContent = "--";
+        document.getElementById("price-change").classList.remove("is-negative");
+        marketStatus.textContent = message;
+        marketBadge.textContent = "DATA UNAVAILABLE";
+        marketCard.setAttribute("aria-busy", "false");
+      }
+
+      function renderMarketChart(prices) {
+        if (!Array.isArray(prices) || prices.length < 2) {
+          throw new Error("The market provider returned insufficient chart data.");
+        }
+        var values = prices.map(function (point) { return Number(point[1]); }).filter(Number.isFinite);
+        if (values.length < 2) {
+          throw new Error("The market provider returned invalid chart data.");
+        }
+        var minimum = Math.min.apply(null, values);
+        var maximum = Math.max.apply(null, values);
+        var range = maximum - minimum || Math.max(Math.abs(minimum) * 0.001, 1);
+        var linePath = values.map(function (value, index) {
+          var x = index / (values.length - 1) * 480;
+          var y = 82 - (value - minimum) / range * 70;
+          return (index === 0 ? "M" : "L") + x.toFixed(2) + " " + y.toFixed(2);
+        }).join(" ");
+        chartLine.setAttribute("d", linePath);
+        chartFill.setAttribute("d", linePath + " L480 90 L0 90 Z");
+        chartTitle.textContent = "Bitcoin price movement over the past 24 hours, from Kraken market data";
+      }
+
+      function refreshMarketQuote() {
+        if (marketQuoteLoading) return;
+        marketQuoteLoading = true;
+        marketRefresh.disabled = true;
+        fetch("https://api.kraken.com/0/public/Ticker?pair=XBTUSD", {
+          cache: "no-store"
+        }).then(function (response) {
+          if (!response.ok) throw new Error("Market request failed with status " + response.status + ".");
+          return response.json();
+        }).then(function (data) {
+          var pairKey = data && data.result && Object.keys(data.result)[0];
+          var ticker = pairKey && data.result[pairKey];
+          if (!ticker || !Array.isArray(ticker.c) || !Array.isArray(ticker.h) || !Array.isArray(ticker.l)) {
+            throw new Error("Market data is incomplete.");
+          }
+          var currentPrice = Number(ticker.c[0]);
+          var openingPrice = Number(ticker.o);
+          var high24h = Number(ticker.h[1]);
+          var low24h = Number(ticker.l[1]);
+          if (![currentPrice, openingPrice, high24h, low24h].every(Number.isFinite) || openingPrice <= 0) {
+            throw new Error("Market data contains invalid prices.");
+          }
+          var percentage = (currentPrice - openingPrice) / openingPrice * 100;
+          priceOutput.textContent = priceFormatter.format(currentPrice);
+          changeOutput.textContent = (percentage > 0 ? "+" : "") + percentage.toFixed(2) + "%";
+          changeDirection.textContent = percentage > 0 ? "↗" : percentage < 0 ? "↘" : "—";
+          document.getElementById("price-change").classList.toggle("is-negative", percentage < 0);
+          lowOutput.textContent = priceFormatter.format(low24h);
+          highOutput.textContent = priceFormatter.format(high24h);
+
+          var checkedAt = new Intl.DateTimeFormat("en-US", {
+            hour: "numeric", minute: "2-digit"
+          }).format(new Date());
+          marketBadge.textContent = "LIVE BTC / USD";
+          marketStatus.textContent = "Checked " + checkedAt + " · quote 1 min / chart 5 min.";
+          marketCard.setAttribute("aria-busy", "false");
+        }).catch(function () {
+          setMarketError("Unable to load live prices. Check your connection and try again.");
+        }).then(function () {
+          marketQuoteLoading = false;
+          marketRefresh.disabled = false;
+        });
+      }
+
+      function refreshMarketChart() {
+        if (marketChartLoading) return;
+        marketChartLoading = true;
+        fetch("https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=5", {
+          cache: "no-store"
+        }).then(function (response) {
+          if (!response.ok) throw new Error("Chart request failed with status " + response.status + ".");
+          return response.json();
+        }).then(function (data) {
+          var candlesKey = data && data.result && Object.keys(data.result).filter(function (key) {
+            return key !== "last";
+          })[0];
+          var candles = candlesKey && data.result[candlesKey];
+          var cutoff = Math.floor(Date.now() / 1000) - 24 * 60 * 60;
+          var recentCandles = Array.isArray(candles) ? candles.filter(function (candle) {
+            return Array.isArray(candle) && Number(candle[0]) >= cutoff && Number.isFinite(Number(candle[4]));
+          }) : [];
+          renderMarketChart(recentCandles.map(function (candle) {
+            return [Number(candle[0]), Number(candle[4])];
+          }));
+        }).catch(function () {
+          chartLine.setAttribute("d", "");
+          chartFill.setAttribute("d", "");
+          chartTitle.textContent = "Bitcoin chart data is currently unavailable";
+          if (marketBadge.textContent === "LIVE BTC / USD") {
+            marketStatus.textContent = "Live price is available; the 24-hour chart is temporarily unavailable.";
+          }
+        }).then(function () {
+          marketChartLoading = false;
+        });
+      }
+
+      function refreshMarket() {
+        marketStatus.textContent = "Refreshing live market data…";
+        refreshMarketQuote();
+        refreshMarketChart();
+      }
+
+      marketRefresh.addEventListener("click", refreshMarket);
+      refreshMarketQuote();
+      refreshMarketChart();
+      window.setInterval(refreshMarketQuote, 60000);
+      window.setInterval(refreshMarketChart, 300000);
+
+      function updateTotal() {
+        var amount = Math.max(0, Number(amountInput.value) || 0);
+        var total = amount * multipliers[selectedFrequency];
+        totalOutput.textContent = new Intl.NumberFormat("en-US", {
+          style: "currency", currency: "USD", maximumFractionDigits: 0
+        }).format(total);
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () { toast.classList.remove("show"); }, 2800);
+      }
+
+      amountInput.addEventListener("input", updateTotal);
+      frequencyButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          selectedFrequency = button.getAttribute("data-frequency");
+          frequencyButtons.forEach(function (item) {
+            item.setAttribute("aria-pressed", String(item === button));
+          });
+          updateTotal();
+        });
+      });
+
+      document.querySelectorAll("[data-scroll]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var target = document.getElementById(button.getAttribute("data-scroll"));
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+      document.querySelectorAll("[data-toast]").forEach(function (button) {
+        button.addEventListener("click", function () { showToast(button.getAttribute("data-toast")); });
+      });
+
+      var perspectives = [
+        "Bitcoin can move sharply in either direction. A written plan, a time horizon you understand, and an amount you can afford to lose may help keep short-term noise in perspective.",
+        "Past performance cannot tell you what happens next. Consider whether your plan still makes sense if prices fall significantly and stay lower for a while.",
+        "There is no need to react to every market move. Pause, check your original goals, and make changes only when they fit your circumstances."
+      ];
+      var perspectiveIndex = 0;
+      document.getElementById("refresh-insight").addEventListener("click", function () {
+        perspectiveIndex = (perspectiveIndex + 1) % perspectives.length;
+        document.querySelector(".insight-card > p").textContent = perspectives[perspectiveIndex];
+      });
+
+      var menuToggle = document.getElementById("menu-toggle");
+      var siteNav = document.getElementById("site-nav");
+      menuToggle.addEventListener("click", function () {
+        var isOpen = siteNav.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+      });
+      siteNav.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          siteNav.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.setAttribute("aria-label", "Open navigation");
+        });
+      });
+    }());
+  </script>
+</body>
+</html>
